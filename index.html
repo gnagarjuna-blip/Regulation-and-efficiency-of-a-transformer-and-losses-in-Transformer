@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEE/IEE Interactive Study Guide</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+        .container {
+            width: 95%;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        header {
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #007bff;
+            margin-bottom: 20px;
+        }
+        header h1 { color: #007bff; }
+
+        .qa-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background-color: #fafafa;
+        }
+
+        /* Button Styles */
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .step-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            flex: 1;
+            min-width: 120px;
+            transition: 0.3s;
+        }
+        .step-btn:hover { background-color: #0056b3; }
+        
+        /* Hidden content sections */
+        .step-content {
+            display: none;
+            padding: 15px;
+            margin-top: 5px;
+            background-color: #fff;
+            border-left: 4px solid #28a745;
+            border-bottom: 1px solid #eee;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>BEE/IEE Interactive Q&A</h1>
+        <p>Transformer Theory & Characteristics</p>
+    </header>
+
+    <div class="qa-section">
+        <h2>Theory Question</h2>
+        <p><strong>Question:</strong> Define voltage regulation and efficiency of a transformer. Give losses in Transformer.</p>
+
+        <div class="btn-group">
+            <button class="step-btn" onclick="toggleStep('given3')">Terms to Define</button>
+            <button class="step-btn" onclick="toggleStep('required3')">Required Info</button>
+            <button class="step-btn" onclick="toggleStep('formula3')">Formulas</button>
+            <button class="step-btn" onclick="toggleStep('solution3')">Detailed Answer</button>
+        </div>
+
+        <div id="given3" class="step-content">
+            <strong>Key Terms:</strong><br>
+            1. Voltage Regulation<br>
+            2. Transformer Efficiency<br>
+            3. Transformer Losses
+        </div>
+
+        <div id="required3" class="step-content">
+            <strong>Objectives:</strong><br>
+            * Provide formal definitions for Regulation and Efficiency.<br>
+            * List and categorize the different types of power losses in a transformer.
+        </div>
+
+        <div id="formula3" class="step-content">
+            <strong>Mathematical Formulas:</strong><br>
+            <strong>1. % Voltage Regulation:</strong><br>
+            % Regulation = [(V<sub>20</sub> - V<sub>2</sub>) / V<sub>2</sub>] &times; 100<br>
+            <em>(Where V<sub>20</sub> is no-load voltage and V<sub>2</sub> is full-load voltage)</em><br><br>
+            
+            <strong>2. Efficiency (&eta;):</strong><br>
+            &eta; = (Output Power / Input Power) &times; 100<br>
+            &eta; = [Output Power / (Output Power + Total Losses)] &times; 100
+        </div>
+
+        <div id="solution3" class="step-content">
+            <strong>1. Voltage Regulation:</strong><br>
+            It is defined as the change in secondary terminal voltage from no-load to full-load, expressed as a percentage of the full-load voltage.<br><br>
+
+            <strong>2. Efficiency:</strong><br>
+            Efficiency is the ratio of the useful output power to the total input power of the transformer.<br><br>
+
+            <strong>3. Losses in a Transformer:</strong><br>
+            Transformers have two main types of losses:<br>
+            <ul>
+                <li><strong>Core Losses (Iron Losses):</strong> These occur in the magnetic core and remain constant regardless of the load. They include:
+                    <ul>
+                        <li>Hysteresis Loss</li>
+                        <li>Eddy Current Loss</li>
+                    </ul>
+                </li>
+                <li><strong>Copper Losses (I<sup>2</sup>R Losses):</strong> These occur in the primary and secondary windings due to resistance. These losses vary with the square of the load current.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleStep(id) {
+        const element = document.getElementById(id);
+        if (element.style.display === "block") {
+            element.style.display = "none";
+        } else {
+            element.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>
